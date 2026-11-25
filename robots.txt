@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alexri69.github.io/sitemap.xml

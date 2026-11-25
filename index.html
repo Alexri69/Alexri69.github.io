@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alex Rivero · Software, automatización e IA desde Tenerife</title>
+  <meta name="description" content="Proyectos reales de Alex Rivero (Santa Cruz de Tenerife): SaaS multiempresa, PWA offline, apps móviles, asistentes de IA por voz y servidores MCP. Qué hacen y cómo están hechos.">
+  <meta name="author" content="Alex Rivero">
+  <link rel="canonical" href="https://alexri69.github.io/">
+  <meta name="theme-color" content="#e7e3dc">
+
+  <!-- Vista previa al compartir (LinkedIn, WhatsApp, Telegram…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://alexri69.github.io/">
+  <meta property="og:title" content="Alex Rivero · Software, automatización e IA en Tenerife">
+  <meta property="og:description" content="Aplicaciones en producción para flotas, talleres y cocinas: lo que hacen y cómo están hechas.">
+  <meta property="og:image" content="https://alexri69.github.io/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fuentes/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Alex Rivero",
+    "url": "https://alexri69.github.io/",
+    "jobTitle": "Desarrollador de software",
+    "address": { "@type": "PostalAddress", "addressLocality": "Santa Cruz de Tenerife", "addressCountry": "ES" },
+    "sameAs": ["https://github.com/Alexri69", "https://www.linkedin.com/in/alesander-rivero-dorta-5a730b407/"],
+    "knowsAbout": ["TypeScript", "Python", "PostgreSQL", "Supabase", "React", "React Native", "PWA", "Model Context Protocol", "Claude API", "Automatización"]
+  }
+  </script>
+</head>
+<body>
+  <a class="saltar" href="#proyectos">Ir a los proyectos</a>
+
+  <header class="cabecera">
+    <a class="marca" href="#inicio" aria-label="Alex Rivero, inicio">
+      <svg class="marca-hueco" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 37V20C7 10.5 12.6 4 20 4s13 6.5 13 16v17z"/></svg>
+      Alex Rivero
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#herramientas">Con qué trabajo</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="https://github.com/Alexri69" rel="me">GitHub</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="inicio">
+
+    <!-- ============ PORTADA: la pared encalada ============ -->
+    <section class="portada" aria-labelledby="titular">
+      <div class="portada-texto">
+        <h1 id="titular">Desarrollador de software, automatización e inteligencia artificial en&nbsp;Tenerife.</h1>
+        <p class="entradilla">
+          Soy Alex Rivero. Diseño, programo y mantengo aplicaciones en producción para flotas, talleres y cocinas.
+          Aquí están los proyectos reales: qué resuelven y cómo están hechos.
+        </p>
+        <p class="portada-acciones">
+          <a class="boton" href="#proyectos">Ver proyectos</a>
+          <a class="boton boton-sec" href="https://github.com/Alexri69" rel="me">GitHub</a>
+        </p>
+      </div>
+
+      <div class="portada-huecos">
+        <figure class="hueco-grupo grupo-grande">
+          <a class="hueco hueco-arco" href="#flota" aria-label="Ir a Flota en regla">
+            <img src="img/flota.webp" width="733" height="526" fetchpriority="high" decoding="async"
+                 alt="Panel de inicio de Flota en regla con avisos de multas, mantenimiento, seguro e ITV por matrícula">
+          </a>
+          <figcaption>Flota en regla · panel de avisos</figcaption>
+        </figure>
+        <figure class="hueco-grupo grupo-chico">
+          <a class="hueco hueco-guijarro" href="#brami3d" aria-label="Ir a Brami3D">
+            <img src="img/brami3d.webp" width="1536" height="790" decoding="async"
+                 alt="Lista de pedidos de Brami3D con cliente, material, peso, precio y estado">
+          </a>
+          <figcaption>Brami3D · pedidos del taller</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ ZÓCALO DE PICÓN: lo que ya resuelve ============ -->
+    <section class="zocalo" aria-labelledby="normas-titulo">
+      <svg class="borde borde-arriba" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 60V34C120 18 210 40 330 30S560 6 700 20s250 26 380 12 250-28 360-16v44z"/>
+      </svg>
+      <div class="zocalo-dentro">
+        <h2 id="normas-titulo">Algunas cosas que ya resuelve mi código</h2>
+        <dl class="normas">
+          <div>
+            <dt>Calcular la próxima ITV de cada vehículo según el RD 920/2017</dt>
+            <dd><a href="#flota">Flota en regla</a></dd>
+          </div>
+          <div>
+            <dt>Emitir facturas VeriFactu encadenadas por hash, con rectificativas</dt>
+            <dd><a href="#brami3d">Brami3D</a></dd>
+          </div>
+          <div>
+            <dt>Calcular alérgenos y trazas de cada plato según el Reglamento UE 1169/2011</dt>
+            <dd><a href="#cocina">Cocina</a></dd>
+          </div>
+          <div>
+            <dt>Facturar con IGIC canario o con IVA según el cliente</dt>
+            <dd><a href="#cocina">Cocina</a></dd>
+          </div>
+          <div>
+            <dt>Dejar que una empresa gestione su flota desde Claude, con OAuth 2.1 y permisos por rol</dt>
+            <dd><a href="#flota">Flota en regla</a></dd>
+          </div>
+          <div>
+            <dt>Separar los datos de cada empresa en la propia base de datos (Row Level Security)</dt>
+            <dd><a href="#flota">Flota</a>, <a href="#brami3d">Brami3D</a>, <a href="#cocina">Cocina</a></dd>
+          </div>
+        </dl>
+      </div>
+      <svg class="borde borde-abajo" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0v26c140 20 260-6 400 6s240 26 380 14 260-30 400-20 200 16 260 8V0z"/>
+      </svg>
+    </section>
+
+    <!-- ============ PROYECTOS ============ -->
+    <section id="proyectos" class="proyectos" aria-labelledby="proyectos-titulo">
+      <h2 id="proyectos-titulo" class="seccion-titulo">Proyectos</h2>
+
+      <!-- Flota en regla -->
+      <article id="flota" class="proyecto">
+        <div class="proyecto-texto">
+          <h3>Flota en regla</h3>
+          <p class="que-es">SaaS multiempresa para controlar flotas de vehículos en España, con servidor MCP para usarlo desde Claude.</p>
+          <p>
+            Vehículos, conductores, seguros, ITV, mantenimiento, combustible, multas, siniestros y costes en un solo sitio.
+            Avisa por colores y por Telegram antes de que algo venza.
+          </p>
+          <h4>Lo interesante por dentro</h4>
+          <ul>
+            <li>Servidor <strong>MCP</strong> por Streamable HTTP con <strong>OAuth 2.1 + PKCE</strong> (RFC 9728, 8414, 7591 y 8707): cada usuario consulta y gestiona su flota desde Claude con los permisos de su rol.</li>
+            <li>Aislamiento entre empresas con <strong>Row Level Security</strong> en PostgreSQL, probado con Vitest y PGlite.</li>
+            <li>La fecha de la próxima ITV se calcula sola a partir de la categoría y la antigüedad del vehículo.</li>
+          </ul>
+          <p class="stack"><span>Stack</span> TypeScript, Express, Drizzle ORM, PostgreSQL (Neon), Better Auth, React, Vite, Tailwind, Vitest, PGlite, Render, Resend, Remotion.</p>
+          <p class="enlaces">
+            <a class="boton" href="https://flotaenregla.es">Ver la web</a>
+            <a class="boton boton-sec" href="https://app.flotaenregla.es">Abrir la app</a>
+          </p>
+        </div>
+        <figure class="proyecto-figura">
+          <a class="hueco hueco-arco" href="img/flota.webp" aria-label="Ver la captura de Flota en regla a tamaño completo">
+            <img src="img/flota.webp" width="733" height="526" loading="lazy" decoding="async"
+                 alt="Panel de inicio de Flota en regla: avisos de multas, mantenimiento, seguro e ITV por matrícula y costes del año">
+          </a>
+          <figcaption>Panel de inicio: lo que vence, ordenado por fecha, y los costes del año.</figcaption>
+        </figure>
+      </article>
+
+      <!-- Brami3D -->
+      <article id="brami3d" class="proyecto proyecto-invertido">
+        <div class="proyecto-texto">
+          <h3>Brami3D</h3>
+          <p class="que-es">SaaS para talleres de impresión 3D, en producción y con suscripciones de pago.</p>
+          <p>
+            Clientes, presupuestos públicos con seguimiento en vivo, pedidos, stock de filamento e impresoras
+            y facturación. Lee en local los archivos del laminador (.gcode, .bgcode, .3mf) para sacar peso y tiempo de impresión.
+          </p>
+          <h4>Lo interesante por dentro</h4>
+          <ul>
+            <li>Facturación con registro fiscal <strong>VeriFactu</strong>: cadena de hash y facturas rectificativas.</li>
+            <li>Funciona sin conexión con una cola de sincronización, como PWA instalable.</li>
+            <li>Cobros con <strong>Stripe</strong> (Checkout, webhooks y portal del cliente) y PayPal, referidos y notificaciones Web Push.</li>
+            <li>Diez Edge Functions en Deno para copias de seguridad, recordatorios por cron y publicación automática en Instagram y Facebook.</li>
+          </ul>
+          <p class="stack"><span>Stack</span> JavaScript sin build, Supabase (Auth, RLS, Storage, Edge Functions), Stripe, Resend, Meta Graph API, HyperFrames, GSAP, WordPress, GitHub Actions.</p>
+          <p class="enlaces">
+            <a class="boton" href="https://brami3d.app/software/">Ver la web</a>
+            <a class="boton boton-sec" href="https://app.brami3d.app">Abrir la app</a>
+          </p>
+        </div>
+        <figure class="proyecto-figura">
+          <a class="hueco hueco-ventana" href="img/brami3d.webp" aria-label="Ver la captura de Brami3D a tamaño completo">
+            <img src="img/brami3d.webp" width="1536" height="790" loading="lazy" decoding="async"
+                 alt="Lista de pedidos de Brami3D con cliente, material, peso, precio y estado de cada pedido">
+          </a>
+          <figcaption>Pedidos del taller con material, peso, precio y estado de cobro.</figcaption>
+        </figure>
+      </article>
+
+      <!-- Cocina -->
+      <article id="cocina" class="proyecto">
+        <div class="proyecto-texto">
+          <h3>Cocina</h3>
+          <p class="que-es">PWA para cocinas profesionales: etiquetas, registros sanitarios, carta y facturas.</p>
+          <p>
+            Imprime etiquetas en impresoras térmicas Bluetooth, lleva los registros APPCC, calcula escandallos
+            y publica una carta con código QR que el cliente lee en español, inglés o alemán.
+          </p>
+          <h4>Lo interesante por dentro</h4>
+          <ul>
+            <li>Sin frameworks: HTML, CSS y JavaScript con un Service Worker que guarda caché y cola de envíos sin conexión.</li>
+            <li>Impresión <strong>ESC/POS por Web Bluetooth</strong> desde el navegador del móvil.</li>
+            <li>Lee lotes con la cámara (BarcodeDetector y OCR con Tesseract.js) y traduce la carta con DeepL.</li>
+            <li>Fichaje de jornada y facturas con IGIC o IVA, en PDF con jsPDF.</li>
+          </ul>
+          <p class="stack"><span>Stack</span> HTML, CSS y JavaScript, Service Worker, Supabase (RLS, Edge Functions, pg_cron), Web Bluetooth, Web Speech API, jsPDF.</p>
+          <p class="enlaces">
+            <a class="boton" href="https://alexri69.github.io/cocina-pwa/">Abrir la app</a>
+            <a class="boton boton-sec" href="https://github.com/Alexri69/cocina-pwa">Ver el código</a>
+          </p>
+        </div>
+        <figure class="proyecto-figura proyecto-figura-chica">
+          <a class="hueco hueco-ojo" href="https://alexri69.github.io/cocina-pwa/" aria-label="Abrir la app Cocina">
+            <img src="img/cocina.webp" width="1080" height="740" loading="lazy" decoding="async"
+                 alt="Pantalla de acceso de la app Cocina sobre una foto de una cocina profesional">
+          </a>
+          <figcaption>Pantalla de acceso. Se instala en el móvil y funciona sin cobertura.</figcaption>
+        </figure>
+      </article>
+
+      <!-- Brami asistente -->
+      <article id="brami" class="proyecto proyecto-invertido">
+        <div class="proyecto-texto">
+          <h3>Brami, asistente de voz</h3>
+          <p class="que-es">Asistente personal por voz y por Telegram que maneja el ordenador, el correo y una impresora 3D.</p>
+          <p>
+            Lo uso a diario. Lee correos, facturas y documentos (PDF escaneados, Word, Excel), toma notas de voz por
+            Telegram, vigila la impresora 3D y controla aplicaciones de escritorio.
+          </p>
+          <h4>Lo interesante por dentro</h4>
+          <ul>
+            <li>Unas 125 herramientas orquestadas con la API de Claude, con caché de prompt y carga diferida para que cada consulta salga barata.</li>
+            <li>Palabra de activación entrenada a medida, detección de voz y verificación de que habla su dueño, todo sin GPU.</li>
+            <li>Lee el estado de la impresora por MQTT en la red local, sin pasar por la nube.</li>
+          </ul>
+          <p class="stack"><span>Stack</span> Python 3.13, API de Claude, openWakeWord, Silero VAD, Groq Whisper y faster-whisper, edge-tts, NumPy, pywebview, Telethon, paho-mqtt, PyMuPDF, UI Automation.</p>
+        </div>
+        <aside class="ficha" aria-label="Datos del equipo donde corre Brami">
+          <p class="ficha-titulo">Dónde corre</p>
+          <dl>
+            <div><dt>Procesador</dt><dd>i7 de 2012, sin AVX2</dd></div>
+            <div><dt>Memoria</dt><dd>8 GB</dd></div>
+            <div><dt>GPU para IA</dt><dd>Ninguna</dd></div>
+            <div><dt>Coste de IA</dt><dd>Unos 5 € al mes</dd></div>
+          </dl>
+          <p class="ficha-nota">Medir cada megabyte y cada punto de CPU fue parte del diseño.</p>
+        </aside>
+      </article>
+
+      <!-- Otros -->
+      <div class="otros">
+        <h3 class="otros-titulo">Otros proyectos</h3>
+        <div class="otros-lista">
+          <article>
+            <h4>Llavero, app móvil</h4>
+            <p>
+              App Android y web para los gastos y avisos personales: coche (repostajes, mantenimientos, seguros),
+              casa (garantías), mascotas (vacunas) y documentos. Escanea un ticket con la cámara y Claude
+              rellena el formulario que toca. Se actualiza por OTA sin reinstalar.
+            </p>
+            <p class="stack"><span>Stack</span> Expo, React Native, Expo Router, TypeScript, Supabase, TanStack Query, React Hook Form, Zod.</p>
+          </article>
+          <article>
+            <h4>Vídeo con IA y entorno Docker</h4>
+            <p>
+              Scripts en Python que generan vídeos de principio a fin: guion, narración, imágenes y clips,
+              y montaje final con FFmpeg. Al lado, un entorno local en Docker con n8n, PostgreSQL y WordPress
+              para automatizaciones, y utilidades en PowerShell y ADB.
+            </p>
+            <p class="stack"><span>Stack</span> Python, FFmpeg, Docker, n8n, PostgreSQL, WordPress, PowerShell.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HERRAMIENTAS ============ -->
+    <section id="herramientas" class="herramientas" aria-labelledby="herramientas-titulo">
+      <h2 id="herramientas-titulo" class="seccion-titulo">Con qué trabajo</h2>
+      <div class="herramientas-grid">
+        <div>
+          <h3>IA y automatización</h3>
+          <p>API de Claude (tool use, caché de prompt), Model Context Protocol con OAuth 2.1, Whisper y faster-whisper, openWakeWord, edge-tts, n8n, Meta Graph API, vídeo con Remotion, HyperFrames y FFmpeg.</p>
+        </div>
+        <div>
+          <h3>Backend y datos</h3>
+          <p>TypeScript y Node.js, Python 3.13, PostgreSQL (Neon y Supabase), Drizzle ORM, Row Level Security, Better Auth, Edge Functions en Deno, Stripe, Resend, Web Push, MQTT.</p>
+        </div>
+        <div>
+          <h3>Web y móvil</h3>
+          <p>React, Vite, Tailwind, PWA sin conexión (Service Worker e IndexedDB), React Native con Expo, TanStack Query, WordPress.</p>
+        </div>
+        <div>
+          <h3>Pruebas y despliegue</h3>
+          <p>Vitest, PGlite, GitHub Actions, Render, GitHub Pages, EAS Update, Docker.</p>
+        </div>
+      </div>
+
+      <div class="forma">
+        <h3>Cómo suelo trabajar</h3>
+        <ul>
+          <li>La seguridad de los datos va en la base de datos, con RLS, no solo en la interfaz.</li>
+          <li>Las apps de uso en el día a día tienen que funcionar sin cobertura.</li>
+          <li>Pruebas automáticas en lo que toca dinero, impuestos o datos de terceros.</li>
+          <li>Barato de mantener: servicios con plan gratuito o de pocos euros mientras el proyecto no pida más.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO: el Atlántico ============ -->
+    <section id="contacto" class="contacto" aria-labelledby="contacto-titulo">
+      <svg class="borde borde-arriba" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 80V46c90-20 180-26 290-10s200 30 320 18 230-44 380-38 240 34 450 14v50z"/>
+      </svg>
+      <div class="contacto-dentro">
+        <h2 id="contacto-titulo">¿Quieres preguntarme algo?</h2>
+        <p>Si te interesa cómo está hecho alguno de estos proyectos o quieres comentarme una idea, escríbeme.</p>
+        <ul class="contacto-lista">
+          <li><a href="mailto:alexri69@gmail.com">Email</a></li>
+          <li><a href="https://wa.me/34648931530">WhatsApp</a></li>
+          <li><a href="https://t.me/+34648931530">Telegram</a></li>
+          <li><a href="https://www.linkedin.com/in/alesander-rivero-dorta-5a730b407/" rel="me">LinkedIn</a></li>
+          <li><a href="https://github.com/Alexri69" rel="me">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Alex Rivero, Santa Cruz de Tenerife. Web hecha a mano en HTML y CSS, sin cookies ni seguimiento.</p>
+  </footer>
+</body>
+</html>
