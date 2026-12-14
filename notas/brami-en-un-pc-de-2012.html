@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Un asistente con unas 130 herramientas en un PC de 2012 · Notas · Alex Rivero</title>
+  <meta name="description" content="Brami, mi asistente por voz, corre en un i7 de 2012 sin AVX2 y sin GPU útil para IA. Qué va en local, qué va a la nube y cuánto cuesta cada mes.">
+  <meta name="author" content="Alex Rivero">
+  <link rel="canonical" href="https://alexri69.github.io/notas/brami-en-un-pc-de-2012.html">
+  <meta name="theme-color" content="#e7e3dc">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://alexri69.github.io/notas/brami-en-un-pc-de-2012.html">
+  <meta property="og:title" content="Un asistente con unas 130 herramientas en un PC de 2012">
+  <meta property="og:description" content="Qué corre en local, qué va a la nube y cuánto cuesta de verdad cada mes.">
+  <meta property="og:image" content="https://alexri69.github.io/img/og.png">
+  <meta property="article:published_time" content="2026-12-14">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fuentes/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../estilo.css">
+  <link rel="stylesheet" href="notas.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+
+  <header class="cabecera">
+    <a class="marca" href="../" aria-label="Alex Rivero, inicio">
+      <svg class="marca-hueco" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 37V20C7 10.5 12.6 4 20 4s13 6.5 13 16v17z"/></svg>
+      Alex Rivero
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="../#proyectos">Proyectos</a></li>
+        <li><a href="../#herramientas">Con qué trabajo</a></li>
+        <li><a href="../#contacto">Contacto</a></li>
+        <li><a href="./">Notas</a></li>
+        <li><a href="https://github.com/Alexri69" rel="me">GitHub</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <article class="nota-pagina">
+      <p class="migas"><a href="./">← Notas</a></p>
+      <h1>Un asistente con unas 130 herramientas en un PC de&nbsp;2012</h1>
+      <p class="nota-fecha"><time datetime="2026-12-14">14 de diciembre de 2026</time></p>
+      <p class="nota-entrada">
+        Brami es mi asistente personal por voz y por Telegram. Lo uso a diario, y corre en el ordenador que tengo:
+        uno de hace más de diez años. Casi todas las decisiones salieron de ahí.
+      </p>
+
+      <div class="nota-cuerpo">
+        <aside class="ficha" aria-label="El equipo donde corre Brami">
+          <p class="ficha-titulo">El equipo</p>
+          <dl>
+            <div><dt>Procesador</dt><dd>i7-3770K (2012), sin AVX2</dd></div>
+            <div><dt>Memoria</dt><dd>24 GB</dd></div>
+            <div><dt>Gráfica</dt><dd>GTX 660</dd></div>
+            <div><dt>Tope de IA</dt><dd>8 € al mes</dd></div>
+          </dl>
+        </aside>
+
+        <h2>La gráfica no cuenta</h2>
+        <p>
+          La GTX 660 no sirve para la IA local de hoy: las librerías rápidas de transcripción, como CTranslate2, no la
+          pueden usar. Y el procesador no tiene AVX2, así que todo lo que corre en la CPU va más lento de lo que se ve en
+          los tutoriales. Por eso lo pesado no corre aquí: el cerebro es Claude por API (Haiku para el día a día y un modelo
+          más grande solo cuando hace falta pensar más).
+        </p>
+
+        <h2>Lo que sí corre en casa</h2>
+        <ul>
+          <li>La palabra de activación, entrenada a medida con openWakeWord, y la detección de voz con Silero VAD.</li>
+          <li>Un verificador de que quien habla soy yo, escrito con NumPy, sin librerías de aprendizaje automático.</li>
+          <li>La transcripción va primero a Whisper en Groq. Si falla, entra faster-whisper en local: con el modelo
+            <code>base</code> en 4 hilos, una frase de 3,6 segundos tarda 2,8 en transcribirse.</li>
+        </ul>
+
+        <h2>Que cada consulta salga barata</h2>
+        <p>
+          Cada llamada a Claude lleva una parte fija de unos 41.000 tokens: las herramientas (unos 23.400), la
+          personalidad (unos 12.900) y la memoria (unos 5.000). Para no pagarla entera cada vez, esa parte va con caché de
+          prompt de una hora, y las herramientas que casi no uso (56 de 129) van diferidas: Claude solo las carga cuando
+          las busca.
+        </p>
+        <p>
+          A principios de diciembre el coste por llamada se multiplicó por veinte sin consultas al modelo grande. La causa
+          era el historial de la conversación: crecía tanto que cada petición pasaba de 100.000 tokens. Ahora el historial
+          tiene un tope de 40.000 tokens y se resume a partir de 30.000.
+        </p>
+
+        <h2>Lo que cuesta de verdad</h2>
+        <p>
+          Brami apunta cada llamada y lo que cuesta. En noviembre, con 16 días de uso, fueron 2,17&nbsp;$ en 1.192
+          llamadas. Del 1 al 14 de diciembre, 4,21&nbsp;$ en 623 llamadas, con el susto del historial incluido. Tiene un
+          tope de 8&nbsp;€ al mes: si llega, deja lo caro y automático (el modelo grande, el parte y los resúmenes con
+          IA), pero sigue contestando.
+        </p>
+
+        <p class="nota-cierre">
+          Lo que más me enseñó este proyecto: medir antes de optimizar. Más detalles en la
+          <a href="../#brami">ficha de Brami</a>.
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <p>Alex Rivero, Santa Cruz de Tenerife. Web hecha a mano en HTML y CSS, sin cookies ni seguimiento.</p>
+  </footer>
+</body>
+</html>

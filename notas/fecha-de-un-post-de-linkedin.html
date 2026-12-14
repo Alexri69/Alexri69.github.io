@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La fecha de un post de LinkedIn está escondida en su enlace · Notas · Alex Rivero</title>
+  <meta name="description" content="Los 41 bits altos del ID de un post de LinkedIn son los milisegundos desde 1970. Así saco la fecha exacta de publicación sin abrir la página.">
+  <meta name="author" content="Alex Rivero">
+  <link rel="canonical" href="https://alexri69.github.io/notas/fecha-de-un-post-de-linkedin.html">
+  <meta name="theme-color" content="#e7e3dc">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://alexri69.github.io/notas/fecha-de-un-post-de-linkedin.html">
+  <meta property="og:title" content="La fecha de un post de LinkedIn está escondida en su enlace">
+  <meta property="og:description" content="Cómo saco la hora exacta de publicación de los 41 bits altos del ID, sin abrir la página.">
+  <meta property="og:image" content="https://alexri69.github.io/img/og.png">
+  <meta property="article:published_time" content="2026-12-14">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fuentes/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../estilo.css">
+  <link rel="stylesheet" href="notas.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+
+  <header class="cabecera">
+    <a class="marca" href="../" aria-label="Alex Rivero, inicio">
+      <svg class="marca-hueco" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 37V20C7 10.5 12.6 4 20 4s13 6.5 13 16v17z"/></svg>
+      Alex Rivero
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="../#proyectos">Proyectos</a></li>
+        <li><a href="../#herramientas">Con qué trabajo</a></li>
+        <li><a href="../#contacto">Contacto</a></li>
+        <li><a href="./">Notas</a></li>
+        <li><a href="https://github.com/Alexri69" rel="me">GitHub</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <article class="nota-pagina">
+      <p class="migas"><a href="./">← Notas</a></p>
+      <h1>La fecha de un post de LinkedIn está escondida en su&nbsp;enlace</h1>
+      <p class="nota-fecha"><time datetime="2026-12-14">14 de diciembre de 2026</time></p>
+      <p class="nota-entrada">
+        Tengo un pequeño vigía hecho con n8n que busca publicaciones recientes de LinkedIn sobre los temas que sigo y me
+        manda por Telegram un borrador de comentario. No publica nada: lo leo y, si me encaja, lo escribo yo. Para eso
+        necesitaba algo que parecía fácil: saber de cuándo es cada post.
+      </p>
+
+      <div class="nota-cuerpo">
+        <h2>El problema</h2>
+        <p>
+          Las búsquedas las hago a través de Google, y la fecha que devuelve no es de fiar: unas veces pone «hace 3 días» y
+          otras no pone nada. Sin fecha no sé si un post es de ayer o de hace dos años, y comentar algo viejo no tiene
+          sentido.
+        </p>
+
+        <h2>Dónde estaba la fecha</h2>
+        <p>Los enlaces de los posts terminan en un número largo, algo así:</p>
+        <pre><code>linkedin.com/posts/alguien_tema-activity-<strong>7537448661812434567</strong>-xxxx</code></pre>
+        <p>
+          Ese número es un identificador de 64 bits, y sus 41 bits más altos son los milisegundos transcurridos desde el
+          1 de enero de 1970 hasta el momento de la publicación. Basta con desplazarlo 22 bits a la derecha:
+        </p>
+        <pre><code>const ms = Number(BigInt(id) &gt;&gt; 22n);
+new Date(ms).toISOString();  // '2026-12-12T09:30:00.000Z'</code></pre>
+        <p>
+          Hay que usar <code>BigInt</code> porque el número tiene 19 cifras y JavaScript solo guarda enteros exactos hasta
+          unas 16 (<code>Number.MAX_SAFE_INTEGER</code>). Con un número normal, los últimos dígitos se redondean y la cuenta sale
+          mal. Y 41 bits de milisegundos dan para unos 69 años, así que el formato aguanta.
+        </p>
+
+        <h2>Lo que hace el vigía con eso</h2>
+        <ul>
+          <li>Busca el número en el enlace, venga como <code>activity</code>, <code>ugcPost</code> o <code>share</code>.</li>
+          <li>Comprueba que la fecha tiene sentido: posterior a 2011 y no en el futuro. Si no, la descarta.</li>
+          <li>Se queda solo con lo de los últimos 6 días; lo demás lo apunta como visto y no lo vuelve a mirar.</li>
+          <li>Usa el mismo número para no repetir: un post puede salir con dos enlaces distintos y el ID es el mismo.</li>
+          <li>Los artículos largos (<code>/pulse/</code>) no llevan este número; para ellos se fía de la fecha de Google,
+            y si no la hay, los descarta.</li>
+        </ul>
+
+        <p class="nota-cierre">
+          Lo bueno de esto: ni abre la página ni gasta búsquedas de más. La fecha venía en el enlace desde el principio.
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <p>Alex Rivero, Santa Cruz de Tenerife. Web hecha a mano en HTML y CSS, sin cookies ni seguimiento.</p>
+  </footer>
+</body>
+</html>

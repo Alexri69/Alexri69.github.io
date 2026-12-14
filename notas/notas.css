@@ -1,0 +1,84 @@
+/* Notas: lo justo encima de ../estilo.css (misma pared, misma tipografía). Sin JavaScript. */
+
+.nota-pagina {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4.5rem) var(--margen) clamp(4rem, 8vw, 6rem);
+}
+
+.migas { font-size: 0.95rem; font-weight: 600; }
+.migas a { text-decoration: none; }
+.migas a:hover { text-decoration: underline; }
+
+.nota-pagina h1 {
+  margin-top: 1.2rem;
+  font-size: clamp(2.2rem, 1.4rem + 3vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+.nota-fecha { margin-top: 1rem; color: var(--tinta-2); font-size: 0.95rem; }
+.nota-entrada { margin-top: 1.6rem; font-size: 1.25rem; line-height: 1.5; color: var(--tinta-2); }
+
+.nota-cuerpo { margin-top: 2.4rem; }
+.nota-cuerpo > * + * { margin-top: 1.1rem; }
+.nota-cuerpo h2 {
+  margin-top: 2.6rem;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.nota-cuerpo ul { padding-left: 0; list-style: none; }
+.nota-cuerpo li { position: relative; padding-left: 1.3rem; }
+.nota-cuerpo li + li { margin-top: 0.5rem; }
+.nota-cuerpo li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 58% 42% 52% 48% / 52% 46% 54% 48%;
+  background: var(--teja);
+}
+.nota-cuerpo code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.92em;
+  background: var(--cal-sombra);
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+}
+
+/* bloque de código: picón con borde de piedra */
+.nota-cuerpo pre {
+  margin-top: 1.4rem;
+  padding: 1.4rem 1.6rem;
+  overflow-x: auto;
+  background: var(--picon) var(--grano-picon);
+  color: var(--cal);
+  border-radius: 22px 30px 26px 18px / 20px 18px 28px 24px;
+  box-shadow: inset 8px 10px 16px -8px rgba(0, 0, 0, 0.6);
+  font: 500 0.95rem/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.nota-cuerpo pre code { background: none; padding: 0; font-size: inherit; }
+
+.nota-cuerpo .ficha { margin: 2.4rem auto; }
+
+.nota-cierre {
+  margin-top: 3rem;
+  padding-top: 1.4rem;
+  border-top: 3px solid var(--picon);
+  color: var(--tinta-2);
+}
+
+/* índice de notas */
+.notas-lista { list-style: none; margin: 2.6rem 0 0; padding: 0; }
+.notas-lista li { border-top: 3px solid var(--picon); padding: 1.4rem 0 1.8rem; }
+.notas-lista a { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.8rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; text-decoration: none; color: var(--tinta); }
+.notas-lista a:hover { color: var(--atlantico); text-decoration: underline; text-decoration-thickness: 2px; }
+.notas-lista p { margin-top: 0.6rem; color: var(--tinta-2); }
+.notas-lista time { display: block; margin-top: 0.5rem; font-size: 0.9rem; color: var(--tinta-2); }
+
+.cabecera nav a[aria-current="page"] { background-size: 100% 3px; }

@@ -51,6 +51,7 @@
         <li><a href="#proyectos">Proyectos</a></li>
         <li><a href="#herramientas">Con qué trabajo</a></li>
         <li><a href="#contacto">Contacto</a></li>
+        <li><a href="notas/">Notas</a></li>
         <li><a href="https://github.com/Alexri69" rel="me">GitHub</a></li>
       </ul>
     </nav>
@@ -236,19 +237,21 @@
           </p>
           <h4>Lo interesante por dentro</h4>
           <ul>
-            <li>Unas 125 herramientas orquestadas con la API de Claude, con caché de prompt y carga diferida para que cada consulta salga barata.</li>
-            <li>Palabra de activación entrenada a medida, detección de voz y verificación de que habla su dueño, todo sin GPU.</li>
+            <li>Unas 130 herramientas orquestadas con la API de Claude, con caché de prompt y carga diferida para que cada consulta salga barata.</li>
+            <li>Palabra de activación entrenada a medida, detección de voz y verificación de que habla su dueño, todo en la CPU.</li>
             <li>Lee el estado de la impresora por MQTT en la red local, sin pasar por la nube.</li>
+            <li>Tiene su propia app Android: habla con el PC por una red privada (Tailscale), con voz, texto y cámara, y las confirmaciones llegan como notificación con Sí o No.</li>
+            <li>En camino, un cuerpo: un robot bípedo impreso en 3D con un ESP32‑S3, pantalla y micrófonos. Por ahora hay simulador y firmware; todavía no camina.</li>
           </ul>
-          <p class="stack"><span>Stack</span> Python 3.13, API de Claude, openWakeWord, Silero VAD, Groq Whisper y faster-whisper, edge-tts, NumPy, pywebview, Telethon, paho-mqtt, PyMuPDF, UI Automation.</p>
+          <p class="stack"><span>Stack</span> Python 3.13, API de Claude, openWakeWord, Silero VAD, Groq Whisper y faster-whisper, edge-tts, NumPy, pywebview, Telethon, paho-mqtt, PyMuPDF, UI Automation; la app, en Kotlin y Jetpack Compose.</p>
         </div>
         <aside class="ficha" aria-label="Datos del equipo donde corre Brami">
           <p class="ficha-titulo">Dónde corre</p>
           <dl>
             <div><dt>Procesador</dt><dd>i7 de 2012, sin AVX2</dd></div>
-            <div><dt>Memoria</dt><dd>8 GB</dd></div>
-            <div><dt>GPU para IA</dt><dd>Ninguna</dd></div>
-            <div><dt>Coste de IA</dt><dd>Unos 5 € al mes</dd></div>
+            <div><dt>Memoria</dt><dd>24 GB</dd></div>
+            <div><dt>GPU para IA</dt><dd>Ninguna útil (GTX 660)</dd></div>
+            <div><dt>Coste de IA</dt><dd>Tope de 8 € al mes</dd></div>
           </dl>
           <p class="ficha-nota">Medir cada megabyte y cada punto de CPU fue parte del diseño.</p>
         </aside>
@@ -276,6 +279,23 @@
             </p>
             <p class="stack"><span>Stack</span> Python, FFmpeg, Docker, n8n, PostgreSQL, WordPress, PowerShell.</p>
           </article>
+          <article>
+            <h4>Corolla OBD</h4>
+            <p>
+              App Android que lee la centralita de un Toyota Corolla del año 2000 con un adaptador ELM327 Bluetooth.
+              Ese coche no tiene CAN: habla ISO 9141-2 o KWP2000 por la línea K. Muestra el panel en directo, viajes,
+              sondas lambda, prueba de batería y códigos de avería explicados para quien no es mecánico. En pruebas en el coche.
+            </p>
+            <p class="stack"><span>Stack</span> Kotlin, Jetpack Compose, Bluetooth clásico (SPP), OBD-II.</p>
+          </article>
+          <article>
+            <h4>Car Launcher</h4>
+            <p>
+              Pantalla de inicio propia para la pantalla del coche a través de Android Auto: velocímetro por GPS,
+              accesos directos, música y una burbuja flotante. Sin servicios de Google. Versión 0.2, en pruebas.
+            </p>
+            <p class="stack"><span>Stack</span> Kotlin, Jetpack Compose.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -294,7 +314,7 @@
         </div>
         <div>
           <h3>Web y móvil</h3>
-          <p>React, Vite, Tailwind, PWA sin conexión (Service Worker e IndexedDB), React Native con Expo, TanStack Query, WordPress.</p>
+          <p>React, Vite, Tailwind, PWA sin conexión (Service Worker e IndexedDB), React Native con Expo, TanStack Query, Android nativo con Kotlin y Jetpack Compose, WordPress.</p>
         </div>
         <div>
           <h3>Pruebas y despliegue</h3>
